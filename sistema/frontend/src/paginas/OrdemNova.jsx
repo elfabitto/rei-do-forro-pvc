@@ -134,7 +134,7 @@ export default function OrdemNova() {
           <Estado carregando={orcamento.carregando} erro={orcamento.erro}
                   vazio={linhas(orcamento.dados).filter((o) => o.status === "aberto").length === 0
                     ? "Nenhum orçamento aberto." : null}>
-            <div className="tw">
+            <div className="tw tabCards">
               <table>
                 <thead><tr><th>Número</th><th>Cliente</th><th>Forro</th>
                   <th className="num">Total</th><th /></tr></thead>
@@ -143,10 +143,10 @@ export default function OrdemNova() {
                     <tr key={o.id}>
                       <td><b>{o.numero}</b></td>
                       <td>{o.cliente_detalhe?.nome ?? <span style={{ color: "var(--muted)" }}>cadastrar ao fechar</span>}</td>
-                      <td>{nomeDosForros(o)}</td>
-                      <td className="num">{brl(o.total_vista)}</td>
-                      <td>
-                        <button className="btn p" disabled={!o.pode_editar}
+                      <td className="larga">{nomeDosForros(o)}</td>
+                      <td className="num"><b>{brl(o.total_vista)}</b></td>
+                      <td className="canto">
+                        <button className="btn verde" disabled={!o.pode_editar}
                                 title={o.pode_editar ? "" : `Orçamento de ${o.vendedor_nome}`}
                                 onClick={() => navegar(`/ordens/nova?orcamento=${o.id}`)}>
                           Gerar Serviço

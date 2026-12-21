@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../auth";
 import Icone from "../icones";
+import { LOGO } from "../logo";
 
 export default function Login() {
   const { entrar } = useAuth();
@@ -27,6 +28,7 @@ export default function Login() {
     <div className="login">
       <div className="card">
         <div className="marca">
+          <img src={LOGO} alt="" />
           <b>REI DO <i>FORRO</i></b>
           <span>Gestão</span>
         </div>
@@ -52,6 +54,7 @@ export default function Login() {
           <button className="btn p" style={{ width: "100%" }} disabled={enviando}>
             {enviando ? "Entrando…" : "Entrar"}
           </button>
+          <p className="ajuda">Esqueceu a senha? Fale com o TI.</p>
         </form>
       </div>
     </div>

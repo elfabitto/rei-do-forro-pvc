@@ -39,6 +39,7 @@ const FORMAS = {
   casa: <><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" /></>,
   menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
   fechar: <><path d="M6 6l12 12M18 6L6 18" /></>,
+  voltar: <><path d="M19 12H5M11 6l-6 6 6 6" /></>,
   mais: <><path d="M12 5v14M5 12h14" /></>,
   imagem: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9.5" r="1.8" />
              <path d="m3.5 17 5-5 4.5 4.5L16 14l4.5 4.5" /></>,

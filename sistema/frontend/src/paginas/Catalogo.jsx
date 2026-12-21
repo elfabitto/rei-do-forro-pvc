@@ -72,7 +72,7 @@ export default function Catalogo() {
           </span>
         </header>
         <Estado carregando={forros.carregando} erro={forros.erro}>
-          <div className="tw">
+          <div className="tw tabCards precos">
             <table>
               <thead>
                 <tr>
@@ -85,7 +85,7 @@ export default function Catalogo() {
               <tbody>
                 {linhas(forros.dados).map((f) => (
                   <tr key={f.id}>
-                    <td>
+                    <td className="larga">
                       <div className="comSwatch">
                         <span className="sw" style={{ background: f.cor_amostra || "#e9ecef" }} />
                         <b>{f.nome}</b>
@@ -93,15 +93,15 @@ export default function Catalogo() {
                     </td>
                     {["preco_material_vista", "preco_instalado_vista"].map((campo) => (
                       <Fragment key={campo}>
-                        <td className="num">
+                        <td className="num" data-l={campo === "preco_material_vista" ? "Material à vista" : "Instalado à vista"}>
                           <Preco registro={f} campo={campo} recurso="forros"
                                  editavel={editavel} aoSalvar={forros.recarregar} />
                         </td>
                         {/* calculado, não se edita: muda com o preço à vista e a taxa de 5x */}
-                        <td className="num">{taxas.dados ? brl(valorNoCartao(taxas.dados, f[campo])) : "…"}</td>
+                        <td className="num" data-l="Cartão">{taxas.dados ? brl(valorNoCartao(taxas.dados, f[campo])) : "…"}</td>
                       </Fragment>
                     ))}
-                    <td>{f.ativo ? "sim" : "não"}</td>
+                    <td className="linha" data-l="Ativo:">{f.ativo ? "sim" : "não"}</td>
                   </tr>
                 ))}
               </tbody>

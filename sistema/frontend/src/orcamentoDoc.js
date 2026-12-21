@@ -358,10 +358,10 @@ export function desenhar(d) {
   x.fillText("ORÇAMENTO", W - PAD, 60);
   ls(x, "0px");
 
-  x.fillStyle = C.ink; x.fillRect(0, HEAD, W, BAR);
+  x.fillStyle = C.orangeDk; x.fillRect(0, HEAD, W, BAR);
   x.textAlign = "left"; x.fillStyle = "#fff"; x.font = `800 22px ${FF}`; ls(x, "3px");
   x.fillText(d.titulo, PAD, HEAD + 37);
-  x.textAlign = "right"; x.fillStyle = C.orange;
+  x.textAlign = "right"; x.fillStyle = "#fff";
   x.fillText(`${m2(d.area)} M²`, W - PAD, HEAD + 37);
   ls(x, "0px");
 
@@ -381,8 +381,8 @@ export function desenhar(d) {
   x.font = `700 36px ${FF}`; x.fillStyle = C.ink2;
   x.fillText(`R$ ${brl(d.totalCartao)}`, W - PAD, ty + 136);
 
-  x.fillStyle = C.ink; x.fillRect(0, H - FOOT, W, FOOT);
-  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#a8aeb8";
+  x.fillStyle = C.orangeDk; x.fillRect(0, H - FOOT, W, FOOT);
+  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#fff";
   x.fillText("Valores sujeitos a confirmação das medidas no local.", W / 2, H - 20);
 
   return cv;

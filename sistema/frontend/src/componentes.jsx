@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
+import Icone from "./icones";
 import { LOGO } from "./logo";
 import { brl, m2 } from "./orcamentoDoc";
 
@@ -75,6 +76,8 @@ export function Gaveta({ titulo, extra, aoFechar, children, rodape }) {
       <div className="scrim" onClick={aoFechar} />
       <div className="drawer" role="dialog" aria-label={titulo}>
         <div className="dh">
+          {/* no celular a gaveta ocupa a tela toda: volta pela seta */}
+          <button className="voltarG" onClick={aoFechar} aria-label="Voltar"><Icone nome="voltar" tamanho={20} /></button>
           <h3>{titulo}</h3>
           {extra}
           <button className="x" onClick={aoFechar} aria-label="Fechar">×</button>

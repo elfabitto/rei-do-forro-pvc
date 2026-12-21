@@ -295,12 +295,12 @@ export function desenharOS(d) {
   ls(x, "0px");
 
   /* faixa com número e situação */
-  x.fillStyle = C.ink; x.fillRect(0, HEAD, W, BAR);
+  x.fillStyle = C.orangeDk; x.fillRect(0, HEAD, W, BAR);
   x.textAlign = "left"; x.fillStyle = "#fff"; x.font = `800 22px ${FF}`; ls(x, "3px");
   x.fillText(d.numero, PAD, HEAD + 37);
   ls(x, "1.4px");
   x.textAlign = "right";
-  x.fillStyle = d.atrasado ? "#ff8a8a" : C.orange;
+  x.fillStyle = "#fff";
   x.font = `800 20px ${FF}`;
   x.fillText(d.atrasado ? `${d.status.toUpperCase()} · ATRASADA` : d.status.toUpperCase(), W - PAD, HEAD + 37);
   ls(x, "0px");
@@ -333,8 +333,8 @@ export function desenharOS(d) {
   x.fillText(`R$ ${brl(d.valor)}`, W - PAD, ty + 126);
 
   /* rodapé */
-  x.fillStyle = C.ink; x.fillRect(0, H - FOOT, W, FOOT);
-  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#a8aeb8";
+  x.fillStyle = C.orangeDk; x.fillRect(0, H - FOOT, W, FOOT);
+  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#fff";
   x.fillText("Rei do Forro — controle interno de serviços", W / 2, H - 20);
 
   return cv;

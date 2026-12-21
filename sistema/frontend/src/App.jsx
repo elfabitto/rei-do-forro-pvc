@@ -83,7 +83,7 @@ export default function App() {
     .split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
   return (
-    <div className={`app${aberto ? " comMenu" : ""}`}>
+    <div className={`app${aberto ? " comMenu" : ""}${local.pathname === "/inicio" ? " inicio" : ""}`}>
       {aberto && <div className="menuScrim" onClick={() => setAberto(false)} />}
 
       <aside className={aberto ? "aberto" : ""}>
@@ -93,6 +93,13 @@ export default function App() {
           <button className="fecharMenu" onClick={() => setAberto(false)} aria-label="Recolher menu">
             <Icone nome="fechar" tamanho={17} />
           </button>
+        </div>
+        <div className="perfilMenu">
+          <div className="avatar">{iniciais}</div>
+          <div>
+            <b>{usuario.nome}</b>
+            <small className={usuario.papel === "ti" ? "sigla" : ""}>{usuario.papel}</small>
+          </div>
         </div>
         <nav>
           {menuVisivel(pode).map((m, i) =>
@@ -117,7 +124,7 @@ export default function App() {
 
           <div className="marcaTopo">
             <img src={LOGO} alt="" />
-            <span>REI DO <i>FORRO</i></span>
+            <span>REI DO <i>FORRO</i><small>Gestão</small></span>
           </div>
 
           <div className="quem">

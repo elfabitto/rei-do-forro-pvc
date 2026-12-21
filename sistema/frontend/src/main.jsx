@@ -11,6 +11,7 @@ import "./status.css";
 import "./painel.css";
 import "./gestao.css";
 import "./visitas.css";
+import "./tema.css";   // o visual: sempre por último
 
 registrar();   // service worker das notificações no celular
 

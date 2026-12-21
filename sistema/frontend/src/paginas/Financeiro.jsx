@@ -11,7 +11,7 @@ import { CORES, Colunas, Legenda, Linhas, Rosca, fmtCurto } from "../graficos";
 import Icone from "../icones";
 import { decimal } from "../mascaras";
 
-const VERDE = "#1f9d6b", VERMELHO = "#d03b3b";
+const VERDE = "#0a8a0a", VERMELHO = "#d03b3b";
 const FORMAS = ["PIX", "Dinheiro", "Cartão de débito", "Cartão de crédito", "Transferência", "Boleto"];
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

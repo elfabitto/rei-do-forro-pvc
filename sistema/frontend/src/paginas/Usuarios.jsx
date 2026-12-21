@@ -90,7 +90,7 @@ function FormUsuario({ usuario, eu, aoFechar, aoSalvar }) {
           </Campo>
           <Campo rotulo="Sobrenome"><input {...campo("last_name", { aoSair: nomeProprio })} maxLength={150} /></Campo>
         </div>
-        <div className="two">
+        <div className="two umNoCelular">
           <Campo rotulo="Telefone (WhatsApp)" erro={erros.telefone}>
             <input {...campo("telefone", { mascara: telefone })} inputMode="tel" placeholder="(94) 99999-0000" />
           </Campo>
@@ -188,13 +188,13 @@ export default function Usuarios() {
           </div>
         </header>
         <Estado carregando={carregando} erro={erro} vazio={lista.length === 0 ? "Ninguém encontrado." : null}>
-          <div className="tw">
+          <div className="tw tabCards">
             <table className="usuTab">
               <thead><tr><th>Nome</th><th>Login</th><th>Função</th><th>Contato</th><th>Último acesso</th><th>Situação</th></tr></thead>
               <tbody>
                 {lista.map((u) => (
                   <tr key={u.id} className={u.is_active ? "" : "inativo"} onClick={() => setEditando(u)} title="Clique para editar">
-                    <td>
+                    <td className="larga">
                       <span className="usuNome">
                         <span className={`avatarMini ${u.papel}`}>{(u.nome || u.username).split(" ").slice(0, 2).map((p) => p[0]).join("").toUpperCase()}</span>
                         <b>{u.nome}</b>{u.id === eu.id && <small className="voce">você</small>}
@@ -202,8 +202,8 @@ export default function Usuarios() {
                     </td>
                     <td className="mono">{u.username}</td>
                     <td><span className={`papelTag ${u.papel}`}>{u.papel_display || ROTULO[u.papel] || u.papel}</span></td>
-                    <td>{u.telefone ? <Telefone numero={u.telefone} /> : "—"}{u.email && <div className="sub2">{u.email}</div>}</td>
-                    <td>{u.last_login ? dataHora(u.last_login) : <span style={{ color: "var(--muted)" }}>nunca entrou</span>}</td>
+                    <td className={u.telefone || u.email ? "" : "soPc"}>{u.telefone ? <Telefone numero={u.telefone} /> : "—"}{u.email && <div className="sub2">{u.email}</div>}</td>
+                    <td className="linha" data-l="último acesso:">{u.last_login ? dataHora(u.last_login) : <span style={{ color: "var(--muted)" }}>nunca entrou</span>}</td>
                     <td>{u.is_active ? <span className="tag t-finalizada">Ativo</span> : <span className="tag t-perdido">Inativo</span>}</td>
                   </tr>
                 ))}

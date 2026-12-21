@@ -74,7 +74,7 @@ function ligar(obj, set, erros, setErros, k, { mascara, aoSair } = {}) {
 export function CamposCliente({ c, setC, erros = {}, setErros = () => {}, autoFocus }) {
   const f = (k, o) => ligar(c, setC, erros, setErros, k, o);
   return (
-    <div className="two">
+    <div className="two umNoCelular">
       <Campo rotulo="Nome" obrigatorio erro={erros.nome}>
         <input {...f("nome", { aoSair: m.nomeProprio })} autoFocus={autoFocus} maxLength={160}
                placeholder="Nome e sobrenome" autoComplete="off" />

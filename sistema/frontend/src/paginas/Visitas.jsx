@@ -337,7 +337,7 @@ export default function Visitas() {
   const atrasadas = lista.filter((v) => v.atrasada).length;
 
   return (
-    <div className="pagina">
+    <div className="pagina visitas">
       <div className="paginaTopo">
         <div>
           <h1>Visitas técnicas</h1>

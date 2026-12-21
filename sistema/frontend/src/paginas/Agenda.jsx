@@ -338,6 +338,7 @@ export default function Agenda() {
             {eventosSel.map((e) => (
               <button key={`${e.id}-${e.parte}`} className={`agcard ${e.tipo}${situacao(e)}`}
                       onClick={() => abrir(e)}>
+                <span className="icoBox"><Icone nome={ICONE[e.tipo]} tamanho={21} /></span>
                 <div className="topo">
                   <span className={`pill p-${e.tipo}`}>
                     <Icone nome={ICONE[e.tipo]} tamanho={12} /> {e.tipo_display}

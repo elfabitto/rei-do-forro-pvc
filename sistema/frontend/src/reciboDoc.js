@@ -237,10 +237,10 @@ export function desenharRecibo(d) {
   ls(x, "0px");
 
   /* faixa: número e data */
-  x.fillStyle = C.ink; x.fillRect(0, HEAD, W, BAR);
+  x.fillStyle = C.orangeDk; x.fillRect(0, HEAD, W, BAR);
   x.textAlign = "left"; x.fillStyle = "#fff"; x.font = `800 21px ${FF}`; ls(x, "2px");
   x.fillText(d.numero, PAD, HEAD + 37);
-  x.textAlign = "right"; x.fillStyle = C.orange; x.font = `700 19px ${FF}`; ls(x, "1px");
+  x.textAlign = "right"; x.fillStyle = "#fff"; x.font = `700 19px ${FF}`; ls(x, "1px");
   x.fillText(`EMITIDO EM ${d.emissao}`, W - PAD, HEAD + 37);
   ls(x, "0px");
 
@@ -273,8 +273,8 @@ export function desenharRecibo(d) {
   x.fillText(`${EMPRESA.nome} · CNPJ ${EMPRESA.cnpj}`, W / 2, ay + 64);
 
   /* rodapé */
-  x.fillStyle = C.ink; x.fillRect(0, H - FOOT, W, FOOT);
-  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#a8aeb8";
+  x.fillStyle = C.orangeDk; x.fillRect(0, H - FOOT, W, FOOT);
+  x.textAlign = "center"; x.font = `600 16px ${FF}`; x.fillStyle = "#fff";
   x.fillText("Obrigado pela preferência!", W / 2, H - 20);
 
   return cv;

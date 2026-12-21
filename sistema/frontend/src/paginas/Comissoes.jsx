@@ -152,7 +152,7 @@ export default function Comissoes() {
         {diretoria && porVendedor.length > 0 && (
           <div className="card" style={{ marginBottom: 18 }}>
             <header><h2>Por pessoa</h2></header>
-            <div className="tw">
+            <div className="tw tabCards">
               <table>
                 <thead>
                   <tr><th>Quem trouxe</th><th className="num">Serviços</th>
@@ -165,13 +165,13 @@ export default function Comissoes() {
                         className={String(vendedor) === String(v.vendedor) ? "linhaAtrasada" : ""}
                         style={{ cursor: "pointer" }}
                         onClick={() => setVendedor(String(vendedor) === String(v.vendedor) ? "" : String(v.vendedor))}>
-                      <td><b>{v.nome}</b></td>
-                      <td className="num">{v.ordens}</td>
-                      <td className="num" style={{ color: "#1b5496" }}>{brl(v.agendada)}</td>
-                      <td className="num" style={{ color: "var(--orange-dk)", fontWeight: 700 }}>
+                      <td className="larga"><b>{v.nome}</b></td>
+                      <td className="num" data-l="Serviços">{v.ordens}</td>
+                      <td className="num" data-l="Agendada" style={{ color: "var(--st-azul-tx)", fontWeight: 700 }}>{brl(v.agendada)}</td>
+                      <td className="num" data-l="A pagar" style={{ color: "var(--orange-dk)", fontWeight: 700 }}>
                         {brl(v.aberto)}
                       </td>
-                      <td className="num">{brl(v.pago)}</td>
+                      <td className="num" data-l="Já pago">{brl(v.pago)}</td>
                       {pode("cancelarOS") && (
                         <td className="num">
                           {Number(v.aberto) > 0 && (

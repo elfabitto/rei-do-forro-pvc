@@ -57,19 +57,19 @@ export default function Home() {
   const data = dataTx[0].toUpperCase() + dataTx.slice(1);   // "Quarta-feira, 14 de outubro"
 
   const botoes = diretoria ? [
-    { to: "/painel", icone: "painel", rotulo: "Painel", info: "números da empresa", cor: "#15161a" },
+    { to: "/painel", icone: "painel", rotulo: "Painel", info: "números da empresa", cor: "#262b38" },
     { to: "/orcamentos/novo", icone: "mais", rotulo: "Fazer orçamento", info: "novo orçamento", cor: "#ee6a1e", destaque: true },
-    { to: "/ordens", icone: "ordem", rotulo: "Ordens de serviço", info: txtOS, cor: "#2a78d6" },
-    { to: "/agenda", icone: "agenda", rotulo: "Agenda", info: txtHoje, cor: "#8a5cd6" },
-    { to: "/financeiro", icone: "financeiro", rotulo: "Financeiro", info: "entradas e saídas", cor: "#1f9d6b" },
-    { to: "/comissoes", icone: "comissao", rotulo: "Comissões", info: txtCom, cor: "#e0a100" },
+    { to: "/ordens", icone: "ordem", rotulo: "Ordens de serviço", info: txtOS, cor: "#1f6fd0" },
+    { to: "/agenda", icone: "agenda", rotulo: "Agenda", info: txtHoje, cor: "#7c4dd6" },
+    { to: "/financeiro", icone: "financeiro", rotulo: "Financeiro", info: "entradas e saídas", cor: "#0a8a0a" },
+    { to: "/comissoes", icone: "comissao", rotulo: "Comissões", info: txtCom, cor: "#b07800" },
   ] : [
     { to: "/orcamentos/novo", icone: "mais", rotulo: "Fazer orçamento", info: "novo orçamento", cor: "#ee6a1e", destaque: true },
-    { to: "/ordens", icone: "ordem", rotulo: "Ordens de serviço", info: txtOS, cor: "#2a78d6" },
-    { to: "/comissoes", icone: "comissao", rotulo: "Comissões", info: txtCom, cor: "#1f9d6b" },
-    { to: "/agenda", icone: "agenda", rotulo: "Agenda", info: txtHoje, cor: "#8a5cd6" },
+    { to: "/ordens", icone: "ordem", rotulo: "Ordens de serviço", info: txtOS, cor: "#1f6fd0" },
+    { to: "/comissoes", icone: "comissao", rotulo: "Comissões", info: txtCom, cor: "#0a8a0a" },
+    { to: "/agenda", icone: "agenda", rotulo: "Agenda", info: txtHoje, cor: "#7c4dd6" },
     { to: "/clientes", icone: "clientes", rotulo: "Clientes", info: "cadastro e endereços", cor: "#16a3b8" },
-    { to: "/catalogo", icone: "precos", rotulo: "Tabela de preços", info: "forros e materiais", cor: "#e0a100" },
+    { to: "/catalogo", icone: "precos", rotulo: "Tabela de preços", info: "forros e materiais", cor: "#b07800" },
   ];
 
   return (
@@ -96,7 +96,7 @@ export default function Home() {
         <span className="seta" aria-hidden="true">›</span>
       </Link>
 
-      <Link to="/visitas" className="homeLink">
+      <Link to="/visitas" className="homeLink roxo">
         <Icone nome="visita" tamanho={18} />
         <span>Ver visitas técnicas</span>
         <span className="seta">›</span>

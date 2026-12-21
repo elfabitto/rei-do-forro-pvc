@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 /* Paleta categórica: laranja e azul são as cores da casa (instalação ×
    entrega); as demais só aparecem quando há mais categorias. */
-export const CORES = ["#ee6a1e", "#2a78d6", "#1f9d6b", "#8a5cd6", "#e0a100", "#d6457a", "#16a3b8", "#7c828d"];
+export const CORES = ["#ee6a1e", "#1f6fd0", "#0a8a0a", "#7c4dd6", "#d99a1e", "#d6457a", "#16a3a8", "#8a909b"];
 
 /** Largura real do contêiner — o SVG desenha em px de verdade e o texto não encolhe no celular. */
 function useLargura(padrao) {
@@ -104,7 +104,7 @@ export function Colunas({ categorias, series, destaque = -1, altura = 220, forma
                 <g key={s.rotulo}>
                   <rect x={x0 + k * barra + 1} y={y(v)} width={barra - 2} height={Math.max(0, base - y(v))}
                         rx="3" fill={s.cor}><title>{`${c} — ${s.rotulo}: ${v}`}</title></rect>
-                  {v > 0 && (
+                  {v > 0 && larg >= 34 && (   // mês inteiro: os números se sobrepõem
                     <text x={x0 + k * barra + barra / 2} y={y(v) - 5} className="valTx"
                           textAnchor="middle">{formato(v)}</text>
                   )}

@@ -149,7 +149,7 @@ export default function Clientes() {
 
         <Estado carregando={carregando} erro={erro}
                 vazio={lista.length === 0 ? "Nenhum cliente encontrado." : null}>
-          <div className="tw">
+          <div className="tw tabCards">
             <table>
               <thead>
                 <tr><th>Cliente</th><th>Telefone</th><th>Endereço da obra</th>
@@ -160,11 +160,11 @@ export default function Clientes() {
                   const e = c.enderecos?.find((x) => x.principal) ?? c.enderecos?.[0];
                   return (
                     <tr key={c.id}>
-                      <td>
+                      <td className="larga">
                         <b>{c.nome}</b>
                       </td>
                       <td><Telefone numero={c.telefone} /></td>
-                      <td>
+                      <td className="larga">
                         {e ? `${e.logradouro}${e.numero ? ", " + e.numero : ""}` :
                           <span style={{ color: "var(--muted)" }}>sem endereço</span>}
                         {e?.complemento && <div className="sub2">{e.complemento}</div>}
@@ -174,7 +174,7 @@ export default function Clientes() {
                       </td>
                       <td>{e?.bairro ?? "—"}</td>
                       <td>{e?.cidade || "—"}</td>
-                      <td className="num">{c.total_ordens ?? 0}</td>
+                      <td className="num linha" data-l="O.S.">{c.total_ordens ?? 0}</td>
                       <td className="acoes">
                         <button className="lnk" onClick={() => setEditando(c)}>editar</button>
                         <button className="lnk" onClick={() => setNovoEndereco(c)}>+ endereço</button>
