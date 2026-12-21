@@ -37,6 +37,7 @@ function VerOrcamento({ orcamento, aoFechar }) {
   const doc = (forro || semForro) && taxas.dados && montarDocumento({
     semForro,
     precoServico: Number(orcamento.preco_servico_m2) || undefined,
+    logistica: Number(orcamento.logistica_informada ?? 0),
     tipo: orcamento.tipo,
     area: Number(orcamento.area_m2),
     forro,

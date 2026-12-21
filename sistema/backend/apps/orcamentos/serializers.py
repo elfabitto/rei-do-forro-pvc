@@ -7,7 +7,7 @@ from apps.clientes.serializers import ClienteResumoSerializer
 from apps.core.permissions import pode_editar_registro
 
 from .models import (
-    CORES_MATERIAL, SEM_FORRO, Orcamento, OrcamentoItem, TipoOrcamento, area_do_compartimento, area_dos_compartimentos,
+    AREA_MINIMA_SEM_TAXA, CORES_MATERIAL, SEM_FORRO, TAXA_LOGISTICA, Orcamento, OrcamentoItem, TipoOrcamento, area_do_compartimento, area_dos_compartimentos,
 )
 
 
@@ -113,7 +113,8 @@ class OrcamentoSerializer(serializers.ModelSerializer):
                   "area_m2", "forro", "forro_nome", "forros_adicionais", "por_forro", "preco_servico_m2",
                   "acabamento", "acabamento_nome", "estrutura", "estrutura_nome", "abatimento_estrutura",
                   "preco_m2_vista", "preco_m2_cartao",
-                  "taxa_logistica", "desconto", "total_vista", "total_cartao", "status", "status_display",
+                  "taxa_logistica", "logistica_informada", "desconto", "total_vista", "total_cartao",
+                  "status", "status_display",
                   "validade_dias",
                   "observacoes", "vendedor", "vendedor_nome", "criado_por", "criado_em",
                   "itens", "tem_os", "os_id", "pode_editar"]
@@ -195,6 +196,11 @@ class OrcamentoSerializer(serializers.ModelSerializer):
             })
         return limpos
 
+    def validate_logistica_informada(self, valor):
+        if valor is not None and valor < 0:
+            raise serializers.ValidationError("A logística não pode ser negativa.")
+        return valor
+
     def validate_desconto(self, valor):
         if valor is not None and valor < 0:
             raise serializers.ValidationError("O desconto não pode ser negativo.")
@@ -226,6 +232,11 @@ class OrcamentoSerializer(serializers.ModelSerializer):
             total = attrs.get("area_m2", getattr(instancia, "area_m2", None)) or Decimal("0")
             if total - soma_adicionais <= 0:
                 raise serializers.ValidationError({"area_m2": "Informe a medida do primeiro forro."})
+        if attrs.get("logistica_informada") is not None:
+            area = attrs.get("area_m2", getattr(instancia, "area_m2", None)) or Decimal("0")
+            if area < AREA_MINIMA_SEM_TAXA and attrs["logistica_informada"] < TAXA_LOGISTICA:
+                raise serializers.ValidationError(
+                    {"logistica_informada": "Abaixo de 20 m² a logística é de no mínimo R$ 80,00."})
         tipo = attrs.get("tipo", getattr(self.instance, "tipo", None))
         sem_forro = not (attrs["forro"] if "forro" in attrs else getattr(self.instance, "forro", None))
         if sem_forro:

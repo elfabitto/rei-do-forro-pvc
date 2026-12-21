@@ -23,8 +23,9 @@ const OBS_CARTAO = "Valor no cartão considerando parcelamento até 5x.";
 /** Abaixo de 20 m² paga logística/frete, nos dois tipos — espelha o backend (Orcamento.recalcular). */
 export const AREA_MINIMA_SEM_TAXA = 20;
 export const TAXA_LOGISTICA = 80;
-export const taxaLogistica = (tipo, area) =>
-  area > 0 && area < AREA_MINIMA_SEM_TAXA ? TAXA_LOGISTICA : 0;
+/* `informada` é o valor digitado no orçamento: pode aumentar, nunca ficar abaixo do padrão. */
+export const taxaLogistica = (area, informada = 0) =>
+  (area > 0 && area < AREA_MINIMA_SEM_TAXA ? Math.max(TAXA_LOGISTICA, cent(informada)) : 0);
 
 /**
  * Serviço opcional do orçamento de Material. O sistema sugere área × R$ 25,00,
@@ -69,13 +70,14 @@ export const descricaoItem = (i) =>
  * gruposDoOrcamento, ou montado na tela) traz os forros quando há mais de um: cada um sai pelo seu m².
  */
 export function montarDocumento({ tipo, area, forro, acabamento, estrutura, itens = [], extras = [], servico = 0,
-                                  desconto = 0, taxas, grupos = [], semForro = false, precoServico = SERVICO.precoM2 }) {
+                                  desconto = 0, taxas, grupos = [], semForro = false, precoServico = SERVICO.precoM2,
+                                  logistica = 0 }) {
   // sem forro: a conta é a do Instalado com o m² da instalação no lugar do forro, sem acréscimos
   const doc = semForro
     ? montarSemDesconto({ tipo: "instalado", area, semForro,
                           forro: { nome: SEM_FORRO, preco_instalado_vista: precoServico },
-                          itens: [], extras, servico: 0, taxas, grupos: [] })
-    : montarSemDesconto({ tipo, area, forro, acabamento, estrutura, itens, extras, servico, taxas, grupos });
+                          itens: [], extras, servico: 0, taxas, grupos: [], logistica })
+    : montarSemDesconto({ tipo, area, forro, acabamento, estrutura, itens, extras, servico, taxas, grupos, logistica });
   const d = cent(desconto);
   if (d > 0) {
     doc.desconto = d;
@@ -110,7 +112,7 @@ export const nomeDosForros = (orc) =>
 export const comAmbientes = (p) => (p.ambientes?.length ? `${p.nome} (${p.ambientes.join(", ")})` : p.nome);
 
 function montarSemDesconto({ tipo, area, forro, acabamento, estrutura, itens, extras, servico, taxas, grupos,
-                             semForro = false }) {
+                             semForro = false, logistica = 0 }) {
   const instalado = tipo === "instalado";
   const somaExtras = extras.reduce((s, e) => s + cent(e.valor), 0);
   const linhasExtras = extras.map((e) => [e.descricao, `R$ ${brl(cent(e.valor))}`]);
@@ -157,7 +159,7 @@ function montarSemDesconto({ tipo, area, forro, acabamento, estrutura, itens, ex
   if (instalado && estrutura) doc.resumo.push(["Estrutura", nomeEstrutura]);
 
   if (instalado) {
-    const taxa = taxaLogistica(tipo, area);
+    const taxa = taxaLogistica(area, logistica);
     const linhasOutros = [
       ...(taxa ? [["Logística", `R$ ${brl(taxa)}`]] : []),
       ...linhasExtras,
@@ -230,7 +232,7 @@ _${doc.obs}_`;
     const materiais = itens.reduce((s, i) => s + cent(i.quantidade * i.preco), 0);
     const valorServico = cent(servico);
     const linhaSrv = valorServico ? [[linhaServico(area, valorServico), `R$ ${brl(valorServico)}`]] : [];
-    const taxa = taxaLogistica(tipo, area);
+    const taxa = taxaLogistica(area, logistica);
     const linhasOutros = [
       ...(taxa ? [["Logística", `R$ ${brl(taxa)}`]] : []),
       ...linhasExtras,

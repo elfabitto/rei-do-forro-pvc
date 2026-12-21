@@ -24,7 +24,7 @@ import { imagemDe } from "../imagensCatalogo";
 import { decimal, digitos } from "../mascaras";
 import SeletorForro, { Miniatura } from "./SeletorForro";
 import {
-  CORES_MATERIAL, SERVICO, VERBA, baixarImagem, brl, copiarImagem, copiarTexto, ehServico, montarDocumento,
+  AREA_MINIMA_SEM_TAXA, CORES_MATERIAL, SERVICO, TAXA_LOGISTICA, VERBA, baixarImagem, brl, copiarImagem, copiarTexto, ehServico, montarDocumento,
   unidadePlural,
 } from "../orcamentoDoc";
 
@@ -230,6 +230,8 @@ export default function OrcamentoNovo() {
   const [observacoes, setObservacoes] = useState("");
   // desconto em R$, dado já no orçamento: abate do à vista, e o cartão sai do valor já com desconto
   const [desconto, setDesconto] = useState("");
+  // logística: vazio = regra automática (R$ 80,00 abaixo de 20 m²); digitado = o valor deste orçamento
+  const [logistica, setLogistica] = useState("");
   const [erro, setErro] = useState("");
 
   // orçamento já gravado nesta sessão — libera o envio ao cliente
@@ -256,6 +258,7 @@ export default function OrcamentoNovo() {
     setAcabamentoId(o.acabamento ? String(o.acabamento) : "");
     setEstruturaId(o.estrutura ? String(o.estrutura) : "");
     setObservacoes(o.observacoes ?? "");
+    setLogistica(Number(o.logistica_informada) > 0 ? brl(o.logistica_informada) : "");
     setDesconto(Number(o.desconto) > 0 ? String(Number(o.desconto)).replace(".", ",") : "");
     // o 1º forro fica com a área dele (no detalhe por forro); a do orçamento é a soma de todos
     const areaPrincipal = o.por_forro?.length > 1
@@ -385,15 +388,20 @@ export default function OrcamentoNovo() {
   );
 
   const valorDesconto = paraNumero(desconto);
+  const valorLogistica = paraNumero(logistica);
+  const areaPequena = areaFinal > 0 && areaFinal < AREA_MINIMA_SEM_TAXA;
+  // abaixo de 20 m² a logística é sempre cobrada: nem zero, nem menos que o padrão
+  const logisticaBaixa = areaPequena && logistica.trim() !== "" && valorLogistica < TAXA_LOGISTICA;
   const completo = blocosProntos && tipo && (semForro || tipo === "material" || acabamento);
   const doc = completo
     ? montarDocumento({ tipo, area: areaFinal, forro, acabamento, estrutura, itens, extras: extrasValidos,
                         servico: valorServico, desconto: valorDesconto, taxas: taxas.dados, grupos,
-                        semForro, precoServico: valorM2Instalacao })
+                        semForro, precoServico: valorM2Instalacao, logistica: valorLogistica })
     : null;
   const descontoDemais = doc && valorDesconto > (doc.subtotalVista ?? doc.totalVista);
 
   async function gravar() {
+    if (logisticaBaixa) throw new Error(`Abaixo de 20 m² a logística é de no mínimo R$ ${brl(TAXA_LOGISTICA)}.`);
     if (descontoDemais) throw new Error("O desconto passa do valor à vista do orçamento.");
     const corpo = {
       tipo,
@@ -419,6 +427,7 @@ export default function OrcamentoNovo() {
       estrutura: tipo === "instalado" && !semForro && estrutura ? estrutura.id : null,
       observacoes,
       desconto: valorDesconto.toFixed(2),
+      logistica_informada: areaPequena && valorLogistica > 0 ? valorLogistica.toFixed(2) : null,
       // só na criação: liga o orçamento à visita e traz o cliente dela
       ...(visitaId && !alvoId ? { visita: Number(visitaId) } : {}),
       itens: [
@@ -483,8 +492,9 @@ export default function OrcamentoNovo() {
     }
   }
 
-  // Outros vem depois de Acabamento e Estrutura (Instalado) ou de Materiais (Material); sem forro, logo após o tipo
-  const nOutros = semForro ? 4 : tipo === "instalado" ? 6 : 5;
+  // Logística vem depois de Acabamento e Estrutura (Instalado) ou de Materiais (Material); sem forro, logo após o tipo
+  const nLogistica = semForro ? 4 : tipo === "instalado" ? 6 : 5;
+  const nOutros = nLogistica + (areaPequena ? 1 : 0);   // a etapa da logística só existe abaixo de 20 m²
   const passo = (n, titulo) => (
     <div className="h"><span className="n">{n}</span><span className="t">{titulo}</span></div>
   );
@@ -769,6 +779,22 @@ export default function OrcamentoNovo() {
                     Informe a quantidade na unidade indicada ao lado de cada campo. O ripão é
                     lançado por <b>dúzia</b> — para meia dúzia, use 0,5.
                   </p>
+                </div>
+              )}
+
+              {tipo && areaPequena && (
+                <div className="step">
+                  {passo(nLogistica, "Logística")}
+                  <Campo rotulo="Valor da logística (R$)"
+                         erro={logisticaBaixa ? `Abaixo de 20 m² a logística é de no mínimo R$ ${brl(TAXA_LOGISTICA)}.` : ""}
+                         dica={`Padrão de R$ ${brl(TAXA_LOGISTICA)} para menos de 20 m². Digite outro valor para cobrar mais; em branco usa o padrão.`}>
+                    <div className="campoReais">
+                      <span className="cifrao">R$</span>
+                      <input value={logistica} inputMode="decimal"
+                             placeholder={brl(TAXA_LOGISTICA)}
+                             onChange={(e) => alterou(setLogistica)(decimal(e.target.value))} />
+                    </div>
+                  </Campo>
                 </div>
               )}
 

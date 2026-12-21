@@ -114,6 +114,33 @@ class OrcamentoApiTest(ApiBase):
         self.assertEqual(r.status_code, 201, r.data)
         self.assertEqual(r.data["total_vista"], "1047.40")   # 23 × 33,80 = 777,40 + 10 × 27,00
 
+    def test_logistica_pode_ser_mudada_mas_nunca_deixa_de_cobrar_abaixo_de_20m2(self):
+        self.client.force_authenticate(self.vendedor)
+        base = {"cliente": self.cliente.id, "tipo": "instalado", "forro": self.forro.id}
+        criar = lambda **kw: self.client.post("/api/orcamentos/", {**base, **kw}, format="json")   # noqa: E731
+
+        r = criar(area_m2="10", logistica_informada="150")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertEqual((r.data["taxa_logistica"], r.data["total_vista"]), ("150.00", "790.00"))   # 640 + 150
+        orc = f"/api/orcamentos/{r.data['id']}/"
+        # mudar outra coisa não perde o valor digitado; limpar volta ao padrão
+        self.assertEqual(self.client.patch(orc, {"observacoes": "x"}, format="json").data["taxa_logistica"], "150.00")
+        r = self.client.patch(orc, {"logistica_informada": None}, format="json")
+        self.assertEqual(r.data["taxa_logistica"], "80.00")
+
+        # zero ou menos que R$ 80,00 não passa abaixo de 20 m²
+        for ruim in ("0", "50", "-1"):
+            r = criar(area_m2="19.99", logistica_informada=ruim)
+            self.assertEqual(r.status_code, 400, ruim)
+            self.assertIn("logistica_informada", r.data)
+
+        # a partir de 20 m² não cobra, mesmo que venha um valor
+        r = criar(area_m2="20", logistica_informada="150")
+        self.assertEqual((r.data["taxa_logistica"], r.data["logistica_informada"]), ("0.00", None))
+        # e se a área cair para menos de 20 m², vale o padrão
+        r = self.client.patch(f"/api/orcamentos/{r.data['id']}/", {"area_m2": "15"}, format="json")
+        self.assertEqual(r.data["taxa_logistica"], "80.00")
+
     def test_sem_forro_so_a_instalacao_por_m2(self):
         """Cliente já tem forro e material: R$ 25,00/m² de instalação por padrão, valor ajustável."""
         self.client.force_authenticate(self.vendedor)

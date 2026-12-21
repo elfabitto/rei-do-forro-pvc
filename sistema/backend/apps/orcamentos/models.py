@@ -100,6 +100,10 @@ class Orcamento(models.Model):
     preco_m2_vista = models.DecimalField(max_digits=9, decimal_places=2)
     preco_m2_cartao = models.DecimalField(max_digits=9, decimal_places=2)
     taxa_logistica = models.DecimalField("taxa de logística", max_digits=9, decimal_places=2, default=0)
+    # valor digitado no orçamento, só abaixo de 20 m² (obra longe, por exemplo); vazio = o padrão.
+    # O que é cobrado de fato fica em taxa_logistica.
+    logistica_informada = models.DecimalField("logística informada", max_digits=9, decimal_places=2,
+                                              null=True, blank=True)
     # "Sem ripão" (estrutura de acréscimo negativo): quanto saiu do total — registrado na O.S.
     abatimento_estrutura = models.DecimalField(max_digits=11, decimal_places=2, default=0)
     # desconto em R$ dado já no orçamento: abate do à vista, e o cartão sai do valor já com desconto
@@ -224,7 +228,8 @@ class Orcamento(models.Model):
         """
         Refaz os totais a partir do m² (de cada forro, quando há mais de um) e dos itens. O acabamento só entra no
         Instalado; no Material as peças são cobradas por unidade na lista de itens.
-        Abaixo de 20 m² soma a taxa de logística (frete), no Instalado e no Material.
+        Abaixo de 20 m² sempre soma a logística: R$ 80,00 ou o valor maior que foi digitado.
+        A partir de 20 m² não cobra.
         O total no cartão é o total à vista (já com desconto) em 5x na maquininha.
         """
         if self.tipo == TipoOrcamento.MATERIAL:
@@ -238,11 +243,10 @@ class Orcamento(models.Model):
             self.forros_adicionais = []
 
         self.preco_m2_vista, self.preco_m2_cartao = self.precos_vigentes()
-        self.taxa_logistica = (
-            TAXA_LOGISTICA
-            if self.area_m2 < AREA_MINIMA_SEM_TAXA
-            else Decimal("0")
-        )
+        if self.area_m2 < AREA_MINIMA_SEM_TAXA:
+            self.taxa_logistica = max(self.logistica_informada or Decimal("0"), TAXA_LOGISTICA)
+        else:
+            self.taxa_logistica, self.logistica_informada = Decimal("0"), None
 
         # cada forro pelo seu m² (ex.: branco na sala, cedro no beiral); um forro só = área × m²
         grupos = self.grupos_de_forro()
